@@ -31,6 +31,14 @@
   @media (min-width:768px){body{padding-top:56px}h1{font-size:30px}.wrap{max-width:460px}}
   @media (max-width:340px){.mini{font-size:12px;padding:8px 4px}h1{font-size:24px}}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CVDC2ZNJQ3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CVDC2ZNJQ3');
+</script>
 </head>
 <body>
 <main class="wrap">
@@ -68,15 +76,39 @@
     document.getElementById('share-sms').setAttribute('href', (isIOS ? 'sms:&body=' : 'sms:?body=') + body);
   })();
 
-  // Click tracking: pushes super_exit_click to the dataLayer (GTM) and calls gtag if GA4 is loaded.
+  // Click tracking: every button tap sends super_exit_click (+ a specific key event) to GA4 G-CVDC2ZNJQ3.
   (function () {
-    window.dataLayer = window.dataLayer || [];
+    // Privacy: never send full URLs (sms: links carry message text). Only a host label leaves the page.
+    function destHost(href) {
+      href = (href || '').trim();
+      if (/^sms:/i.test(href)) return 'sms';
+      if (/^tel:/i.test(href)) return 'tel';
+      if (/^mailto:/i.test(href)) return 'email';
+      if (/\.vcf(\?|#|$)/i.test(href)) return 'vcard';
+      try { return new URL(href, location.href).hostname.replace(/^www\./, '') || 'other'; } catch (e) { return 'other'; }
+    }
+    function keyEventFor(name, host) {
+      if (name === 'google_review' || host === 'search.google.com') return 'review_click';
+      if (host === 'vagaro.com' || /^book/.test(name) || /^finder_/.test(name) || name === 'jan_offer') return 'book_now_click';
+      if (name === 'gift_cards' || host === 'checkout.yourgift.cards' || host === 'yourgift.cards') return 'gift_card_click';
+      if (host === 'tel') return 'phone_click';
+      return null;
+    }
+    function sendClick(name, href) {
+      var host = destHost(href);
+      var params = { button_name: name, destination_host: host, page_path: location.pathname, transport_type: 'beacon' };
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: 'super_exit_click' }, params));
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'super_exit_click', params);
+        var key = keyEventFor(name, host);
+        if (key) window.gtag('event', key, { button_name: name, destination_host: host, page_path: location.pathname, transport_type: 'beacon' });
+      }
+    }
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-track]');
       if (!a) return;
-      var params = { button_name: a.getAttribute('data-track'), destination: a.getAttribute('href'), page: 'thanks', transport_type: 'beacon' };
-      window.dataLayer.push(Object.assign({ event: 'super_exit_click' }, params));
-      if (typeof window.gtag === 'function') window.gtag('event', 'super_exit_click', params);
+      sendClick(a.getAttribute('data-track'), a.getAttribute('href'));
     }, true);
   })();
 </script>
