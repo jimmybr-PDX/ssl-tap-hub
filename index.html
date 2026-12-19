@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Smooth Skin &amp; Laser — Book, Prices &amp; Contact | Tualatin, OR</title>
+<style>
+  :root{--pink:#FF2E88;--bg:#0B0B0F;--card:#14141C;--border:rgba(192,192,192,.24);--silver:#C0C0C0;--text:#FFFFFF;--muted:#B8B8C6;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(circle at 50% 0%,rgba(255,46,136,.22),transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:24px 16px 40px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:430px;display:flex;flex-direction:column;gap:14px}
+  .head{text-align:center;padding:8px 4px 4px}
+  .badge{display:inline-block;background:rgba(255,46,136,.16);border:1px solid var(--pink);color:#FFD6E8;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:26px;font-weight:900;letter-spacing:-.02em}
+  .sub{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+  .btn{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px 18px;font-weight:700;font-size:16px;transition:transform .12s}
+  .btn:active{transform:scale(.99)}
+  .btn.primary{background:var(--pink);border-color:var(--pink);color:#fff}
+  .btn small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px}
+  .card h2{font-size:15px;font-weight:800;letter-spacing:.02em;margin-bottom:10px}
+  .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .pill{background:#1D1D28;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 8px;font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+  .pill.active{background:rgba(255,46,136,.18);border-color:var(--pink);color:#fff}
+  .finder-out{background:#0E0E14;border:1px solid rgba(255,46,136,.4);border-radius:14px;padding:14px}
+  .finder-title{font-size:16px;font-weight:800;color:#fff}
+  .finder-price{font-size:20px;font-weight:900;color:var(--pink);margin:4px 0}
+  .finder-note{font-size:13px;color:var(--muted);line-height:1.4}
+  .finder-cta{display:inline-block;margin-top:10px;background:var(--pink);color:#fff;text-decoration:none;font-size:13px;font-weight:800;padding:9px 14px;border-radius:10px}
+  .hidden{display:none!important}
+  .foot{text-align:center;font-size:12px;color:var(--silver);opacity:.8;margin-top:6px;line-height:1.5}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="badge">5.0 ★ · Open Saturdays 10–5 · 10 Min from Lake Oswego</div>
+    <h1>Smooth Skin &amp; Laser</h1>
+    <p class="sub">Private 1-on-1 studio with owner Jill Brown · Tualatin, OR · Free parking · No contracts</p>
+  </header>
+
+  <a class="btn primary" href="https://www.vagaro.com/smoothskinandlaser">
+    <span>Book an Appointment<small>Live Tue–Sat 10–5 openings on Vagaro</small></span><span>→</span>
+  </a>
+
+  <a id="holiday-btn" class="btn hidden" href="https://checkout.yourgift.cards/f5d73a91-57b6-45b7-88d6-3ea213b0f4b3">
+    <span>Instant Digital Gift Cards<small>Delivered by email · Starting at $25</small></span><span>→</span>
+  </a>
+
+  <a id="jan-offer-btn" class="btn hidden" href="https://www.vagaro.com/smoothskinandlaser">
+    <span>January VIP Offer: $25 Off First $100+ Visit<small>New clients · Transparent pricing, zero lock-in</small></span><span>→</span>
+  </a>
+
+  <!-- No download attribute so iOS Safari opens native Add Contact sheet directly -->
+  <a class="btn" href="./Smooth-Skin-and-Laser.vcf" type="text/vcard">
+    <span>Save Our Contact (1-Tap)<small>Adds studio phone + booking text line to your phone</small></span><span>+</span>
+  </a>
+
+  <section class="card" aria-label="10-Second Treatment and Price Finder">
+    <h2>10-Second Treatment &amp; Price Finder</h2>
+    <div class="pills" role="tablist">
+      <button class="pill active" data-key="glow" type="button">Instant Glow</button>
+      <button class="pill" data-key="laser" type="button">Laser Hair Removal</button>
+      <button class="pill" data-key="texture" type="button">Texture &amp; Pores</button>
+      <button class="pill" data-key="tighten" type="button">Skin Tightening</button>
+    </div>
+    <div class="finder-out" id="finder-out"></div>
+  </section>
+
+  <a class="btn" href="sms:+19718087980?&body=Hi%20Jill%2C%20I%20have%20a%20quick%20question%20about%20booking%20at%20Smooth%20Skin%20%26%20Laser.">
+    <span>Text Jill Directly<small>(971) 808-7980 · Fast local reply</small></span><span>→</span>
+  </a>
+
+  <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJ62zcFIpzlVQRHWEBtaY4jp0">
+    <span>Leave a Google Review<small>Loved your visit? Takes 20 seconds</small></span><span>★</span>
+  </a>
+
+  <a class="btn" href="https://maps.google.com/?q=7427+SW+Coho+Ct+Suite+100+Tualatin+OR+97062">
+    <span>Directions &amp; Free Parking<small>7427 SW Coho Ct, Ste 100 · Tualatin, OR</small></span><span>→</span>
+  </a>
+
+  <footer class="foot">
+    Smooth Skin &amp; Laser · Tue–Sat 10–5<br>
+    Local median comparisons based on verified Tualatin / Lake Oswego clinic pricing (Dec 2026).
+  </footer>
+</main>
+<script>
+  // Flip these booleans only when Jimmy approves each promo window:
+  const SHOW_HOLIDAY = true;    // Gift cards always on (standard $25+ wording)
+  const SHOW_JAN_OFFER = false; // Flip true only after Jimmy approves Jan $25-off offer
+
+  if (SHOW_HOLIDAY) document.getElementById('holiday-btn').classList.remove('hidden');
+  if (SHOW_JAN_OFFER) document.getElementById('jan-offer-btn').classList.remove('hidden');
+
+  const TREATMENTS = {
+    glow: {
+      title: 'Deluxe HydraFacial',
+      price: '$199 (vs. $249 local 7-clinic median)',
+      note: 'Deep cleanse, painless extractions, and custom hydration with zero 12-month club lock-in. Platinum HydraFacial: $299.',
+      url: 'https://www.vagaro.com/smoothskinandlaser'
+    },
+    laser: {
+      title: 'Cynosure Laser Hair Removal',
+      price: 'Pay-per-session · Transparent pricing',
+      note: 'True Cynosure laser with Zimmer cold-air cooler. Zero high-pressure phone loans or 12-month contracts. 6-packs available.',
+      url: 'https://www.vagaro.com/smoothskinandlaser'
+    },
+    texture: {
+      title: 'Full-Face Microneedling',
+      price: '$269 · 3-Pack $715 (vs. $399 local median)',
+      note: 'Targets fine lines, texture, and pores with 1-on-1 care from owner Jill Brown.',
+      url: 'https://www.vagaro.com/smoothskinandlaser'
+    },
+    tighten: {
+      title: 'EXION RF Microneedling',
+      price: '$600 · 3-Pack $1,500 (vs. $850 local median)',
+      note: 'Next-gen radiofrequency tightening and collagen boost without the $999+ Lake Oswego clinic markup.',
+      url: 'https://www.vagaro.com/smoothskinandlaser'
+    }
+  };
+
+  const out = document.getElementById('finder-out');
+  const buttons = document.querySelectorAll('.pill');
+
+  function render(key) {
+    const t = TREATMENTS[key];
+    out.innerHTML = `<div class="finder-title">${t.title}</div><div class="finder-price">${t.price}</div><div class="finder-note">${t.note}</div><a class="finder-cta" href="${t.url}">See Openings on Vagaro →</a>`;
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.key === key));
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => render(b.dataset.key)));
+  render('glow');
+</script>
+</body>
+</html>

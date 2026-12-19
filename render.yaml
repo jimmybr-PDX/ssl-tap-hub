@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ssl-tap-hub
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    autoDeploy: true
+    headers:
+      - path: /Smooth-Skin-and-Laser.vcf
+        name: Content-Type
+        value: text/vcard; charset=utf-8
+      - path: /Smooth-Skin-and-Laser.vcf
+        name: Content-Disposition
+        value: inline
