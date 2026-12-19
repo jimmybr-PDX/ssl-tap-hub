@@ -131,5 +131,28 @@
   buttons.forEach(b => b.addEventListener('click', () => render(b.dataset.key)));
   render('glow');
 </script>
+<script>
+  // Click tracking: pushes super_exit_click to the dataLayer (GTM) and calls gtag if GA4 is loaded.
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    var NAMES = [
+      ['vagaro.com', 'book'], ['yourgift.cards', 'gift_cards'], ['.vcf', 'save_contact'],
+      ['sms:', 'text_jill'], ['writereview', 'google_review'], ['maps.google', 'directions']
+    ];
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var name = a.id ? a.id.replace(/-btn$/, '').replace(/-/g, '_') : '';
+      if (a.classList.contains('finder-cta')) name = 'finder_' + ((document.querySelector('.pill.active') || {}).dataset || {}).key;
+      if (!name) { for (var i = 0; i < NAMES.length; i++) { if (href.indexOf(NAMES[i][0]) !== -1) { name = NAMES[i][1]; break; } } }
+      if (a.id === 'jan-offer-btn') name = 'jan_offer';
+      if (a.id === 'holiday-btn') name = 'gift_cards';
+      var params = { button_name: name || 'link', destination: href, page: 'tap_hub', transport_type: 'beacon' };
+      window.dataLayer.push(Object.assign({ event: 'super_exit_click' }, params));
+      if (typeof window.gtag === 'function') window.gtag('event', 'super_exit_click', params);
+    }, true);
+  })();
+</script>
 </body>
 </html>
