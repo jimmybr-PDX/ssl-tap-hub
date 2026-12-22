@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>You're Booked! | Smooth Skin &amp; Laser — Tualatin, OR</title>
+<style>
+  :root{--pink:#FF2E88;--bg:#0B0B0F;--card:#14141C;--border:rgba(192,192,192,.24);--silver:#C0C0C0;--text:#FFFFFF;--muted:#B8B8C6;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:hidden}
+  body{background:radial-gradient(circle at 50% 0%,rgba(255,46,136,.22),transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:28px 16px 40px;display:flex;justify-content:center;min-height:100vh}
+  .wrap{width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px}
+  .head{text-align:center;padding:6px 4px 8px}
+  .brand{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);margin-bottom:12px}
+  h1{font-size:27px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+  .addr{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
+  .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;font-weight:800;font-size:17px;min-height:60px;transition:transform .12s;-webkit-tap-highlight-color:transparent;cursor:pointer;font-family:inherit}
+  .btn:active{transform:scale(.99)}
+  .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .btn.primary{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 6px 22px rgba(255,46,136,.35);padding:18px}
+  .btn.primary .label{font-size:19px;font-weight:900}
+  .btn .hint{display:block;font-size:13px;font-weight:600;line-height:1.35;margin-top:6px;opacity:.95}
+  .btn.secondary{border-color:rgba(255,46,136,.55);background:linear-gradient(180deg,#1A1A24,#14141C)}
+  .card{background:var(--card);border:1px solid rgba(255,46,136,.55);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .card h2{font-size:18px;font-weight:900;text-align:center}
+  .card .note{font-size:13px;color:var(--muted);text-align:center;line-height:1.45}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  label{font-size:12px;font-weight:700;color:var(--silver);letter-spacing:.04em;text-transform:uppercase}
+  input,select{width:100%;min-width:0;background:#0B0B0F;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 10px;font-size:16px;font-family:inherit;min-height:48px;color-scheme:dark;-webkit-appearance:none;appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--silver) 50%),linear-gradient(135deg,var(--silver) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:30px}
+  input:focus,select:focus{outline:2px solid var(--pink);outline-offset:1px}
+  .cal-msg{font-size:13px;color:var(--muted);text-align:center;line-height:1.4}
+  .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+  .mini{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 6px;font-weight:700;font-size:13px;line-height:1.25;min-height:56px;-webkit-tap-highlight-color:transparent}
+  .mini:active{transform:scale(.99)}
+  .mini:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .foot{text-align:center;font-size:12px;color:var(--silver);opacity:.8;margin-top:8px;line-height:1.5}
+  .foot a{color:var(--text);text-decoration:underline}
+  @media (min-width:768px){body{padding-top:56px}h1{font-size:30px}.wrap{max-width:460px}}
+  @media (max-width:340px){.mini{font-size:12px;padding:8px 4px}h1{font-size:24px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CVDC2ZNJQ3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CVDC2ZNJQ3');
+  // Automatic booking confirmation event on page load (Vagaro post-booking redirect)
+  gtag('event', 'booking_confirmed', { page_path: '/booked', transport_type: 'beacon' });
+</script>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="brand">Smooth Skin &amp; Laser</div>
+    <h1>You're Booked!</h1>
+    <p class="addr">7427 SW Coho Ct, Suite 100, Tualatin, OR 97062<br>Tue–Sat 10 AM–5 PM</p>
+  </header>
+
+  <!-- No download attribute so iOS Safari opens the native Add Contact sheet directly -->
+  <a class="btn primary" data-track="save_contact" href="/Smooth-Skin-and-Laser.vcf" type="text/vcard">
+    <span class="label">1-Tap Save Jill's Contact</span>
+    <span class="hint">Saves studio phone, text line &amp; email so reminders never hit spam</span>
+  </a>
+
+  <section class="card" aria-label="Add to Calendar">
+    <h2>Add to Calendar</h2>
+    <p class="note">Check your Vagaro confirmation email for 1-tap Add to Calendar, or save it right here:</p>
+    <div class="fields">
+      <div class="field">
+        <label for="cal-date">Date</label>
+        <input type="date" id="cal-date" required>
+      </div>
+      <div class="field">
+        <label for="cal-time">Time</label>
+        <input type="time" id="cal-time" value="10:00" required>
+      </div>
+      <div class="field full">
+        <label for="cal-service">Service (optional)</label>
+        <select id="cal-service">
+          <option>Smooth Skin &amp; Laser Appointment</option>
+          <option>Laser Hair Removal</option>
+          <option>HydraFacial</option>
+          <option>RF Microneedling</option>
+          <option>EXION Treatment</option>
+          <option>Facial / Peel</option>
+          <option>Consultation</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="btn secondary" id="cal-btn" data-track="add_to_calendar">
+      <span class="label">Download Calendar Invite (.ics)</span>
+    </button>
+    <p class="cal-msg" id="cal-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <nav class="row" aria-label="More options">
+    <a class="mini" data-track="directions" href="https://maps.google.com/?q=7427+SW+Coho+Ct+Suite+100+Tualatin+OR+97062">Directions</a>
+    <a class="mini" data-track="website" href="https://smoothskinandlaser.com">Visit Website</a>
+    <a class="mini" data-track="gift_cards" href="https://smoothskinandlaser.com/gift-cards">Gift Cards</a>
+  </nav>
+
+  <footer class="foot">Arrive 5–10 minutes early · Free parking at Suite 100 · Questions? Call or text <a data-track="call" href="tel:+19718087980">(971) 808-7980</a></footer>
+</main>
+<script>
+  // Add to Calendar: builds an RFC 5545 .ics in America/Los_Angeles (Pacific time, with VTIMEZONE)
+  (function () {
+    var dateEl = document.getElementById('cal-date');
+    var timeEl = document.getElementById('cal-time');
+    var svcEl = document.getElementById('cal-service');
+    var msgEl = document.getElementById('cal-msg');
+
+    // Default date = tomorrow (visitor's local date)
+    (function () {
+      var d = new Date();
+      d.setDate(d.getDate() + 1);
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      dateEl.value = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    })();
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function esc(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+    function utcStamp(d) {
+      return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+    }
+    // Fold long lines at 75 octets (RFC 5545 §3.1)
+    function fold(line) {
+      var enc = new TextEncoder();
+      if (enc.encode(line).length <= 75) return line;
+      var out = [], cur = '', bytes = 0, limit = 75;
+      for (var ch of line) {
+        var b = enc.encode(ch).length;
+        if (bytes + b > limit) { out.push(cur); cur = ' ' + ch; bytes = 1 + b; limit = 75; }
+        else { cur += ch; bytes += b; }
+      }
+      out.push(cur);
+      return out.join('\r\n');
+    }
+    function addMinutes(ymd, hm, mins) {
+      var p = ymd.split('-').map(Number), t = hm.split(':').map(Number);
+      var d = new Date(Date.UTC(p[0], p[1] - 1, p[2], t[0], t[1] + mins));
+      return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00';
+    }
+    window.buildBookedIcs = function (date, time, service) {
+      var start = date.replace(/-/g, '') + 'T' + time.replace(':', '') + '00';
+      var end = addMinutes(date, time, 60);
+      var generic = service === 'Smooth Skin & Laser Appointment';
+      var summary = generic ? 'Smooth Skin & Laser Appointment' : service + ' – Smooth Skin & Laser';
+      var uid = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + '@go.smoothskinandlaser.com';
+      var lines = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Smooth Skin & Laser//Booked//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VTIMEZONE', 'TZID:America/Los_Angeles',
+        'BEGIN:DAYLIGHT', 'TZOFFSETFROM:-0800', 'TZOFFSETTO:-0700', 'TZNAME:PDT', 'DTSTART:19700308T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU', 'END:DAYLIGHT',
+        'BEGIN:STANDARD', 'TZOFFSETFROM:-0700', 'TZOFFSETTO:-0800', 'TZNAME:PST', 'DTSTART:19701101T020000', 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU', 'END:STANDARD',
+        'END:VTIMEZONE',
+        'BEGIN:VEVENT',
+        'UID:' + uid,
+        'DTSTAMP:' + utcStamp(new Date()),
+        'DTSTART;TZID=America/Los_Angeles:' + start,
+        'DTEND;TZID=America/Los_Angeles:' + end,
+        'SUMMARY:' + esc(summary),
+        'LOCATION:' + esc('7427 SW Coho Ct, Suite 100, Tualatin, OR 97062'),
+        'DESCRIPTION:' + esc('Smooth Skin & Laser with Jill Brown. Studio: (971) 808-7980 | Text/Reminders: (888) 917-9809. Please arrive 5-10 minutes early.'),
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Smooth Skin & Laser appointment'), 'TRIGGER:-PT2H', 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'
+      ];
+      return lines.map(fold).join('\r\n') + '\r\n';
+    };
+
+    document.getElementById('cal-btn').addEventListener('click', function () {
+      var date = dateEl.value, time = timeEl.value || '10:00';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { msgEl.textContent = 'Please pick your appointment date first.'; dateEl.focus(); return; }
+      if (!/^\d{2}:\d{2}/.test(time)) { msgEl.textContent = 'Please pick your appointment time.'; timeEl.focus(); return; }
+      time = time.slice(0, 5);
+      var ics = window.buildBookedIcs(date, time, svcEl.value);
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Smooth-Skin-Appointment.ics';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      msgEl.textContent = 'Your calendar invite is ready — open the downloaded file to add it to your calendar.';
+      track('add_to_calendar', 'ics');
+    });
+
+    // Click tracking: every button tap sends booked_click (+ a matching key event) to GA4 G-CVDC2ZNJQ3.
+    // Privacy: never send full URLs. Only a host label leaves the page.
+    function destHost(href) {
+      href = (href || '').trim();
+      if (!href) return 'other';
+      if (/^tel:/i.test(href)) return 'tel';
+      if (/\.vcf(\?|#|$)/i.test(href)) return 'vcard';
+      try { return new URL(href, location.href).hostname.replace(/^www\./, '') || 'other'; } catch (e) { return 'other'; }
+    }
+    function keyEventFor(name, host) {
+      if (name === 'save_contact') return 'save_contact';
+      if (name === 'add_to_calendar') return 'add_to_calendar';
+      if (name === 'directions' || host === 'maps.google.com') return 'directions_click';
+      if (name === 'gift_cards') return 'gift_card_click';
+      if (name === 'website') return 'website_click';
+      if (host === 'tel') return 'phone_click';
+      return null;
+    }
+    function track(name, href) {
+      var host = destHost(href);
+      var params = { button_name: name, destination_host: host, page_path: '/booked', transport_type: 'beacon' };
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: 'booked_click' }, params));
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'booked_click', params);
+        var key = keyEventFor(name, host);
+        if (key) window.gtag('event', key, { button_name: name, destination_host: host, page_path: '/booked', transport_type: 'beacon' });
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('[data-track]');
+      if (!el || el.id === 'cal-btn') return; // calendar button tracks itself after validation
+      track(el.getAttribute('data-track'), el.getAttribute('href'));
+    }, true);
+  })();
+</script>
+</body>
+</html>
