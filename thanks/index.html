@@ -17,16 +17,27 @@
   .addr{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
   .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;font-weight:800;font-size:17px;min-height:60px;transition:transform .12s;-webkit-tap-highlight-color:transparent}
   .btn:active{transform:scale(.99)}
-  .btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .btn:focus-visible,.mini:focus-visible,.act-btn:focus-visible,.ref-input:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .btn.primary{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 6px 22px rgba(255,46,136,.35);padding:18px}
   .btn.primary .label{font-size:19px;font-weight:900}
   .btn .hint{display:block;font-size:13px;font-weight:600;line-height:1.35;margin-top:6px;opacity:.95}
   .btn.secondary{border-color:rgba(255,46,136,.55);background:linear-gradient(180deg,#1A1A24,#14141C)}
   .btn.secondary .hint{color:var(--muted);font-weight:500}
   .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
-  .mini{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 6px;font-weight:700;font-size:13px;line-height:1.25;min-height:56px;-webkit-tap-highlight-color:transparent}
+  .mini{appearance:none;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 6px;font-family:inherit;font-weight:700;font-size:13px;line-height:1.25;min-height:56px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .mini:active{transform:scale(.99)}
-  .mini:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .mini.active{border-color:var(--pink);background:rgba(255,46,136,.16)}
+  .share-panel{background:linear-gradient(180deg,#1B1622,#14141C);border:1.5px solid rgba(255,46,136,.6);border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:10px}
+  .share-panel[hidden]{display:none}
+  .share-title{font-size:14px;font-weight:800;color:#fff;text-align:center}
+  .share-label{font-size:12px;color:var(--muted);display:block;text-align:center}
+  .ref-input{width:100%;appearance:none;background:#0B0B0F;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:12px 14px;color:#fff;font-size:16px;font-family:inherit}
+  .ref-input::placeholder{color:#7F7F92}
+  .share-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .act-btn{appearance:none;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;padding:12px 10px;font-family:inherit;font-size:14px;font-weight:800;min-height:46px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .act-btn.send{background:var(--pink);border:1px solid var(--pink);color:#fff}
+  .act-btn.copy{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff}
+  .act-btn.copy.copied{background:#1F7A4D;border-color:#2FA86C}
   .foot{text-align:center;font-size:12px;color:var(--silver);opacity:.8;margin-top:8px;line-height:1.5}
   @media (min-width:768px){body{padding-top:56px}h1{font-size:30px}.wrap{max-width:460px}}
   @media (max-width:340px){.mini{font-size:12px;padding:8px 4px}h1{font-size:24px}}
@@ -62,25 +73,98 @@
   <nav class="row" aria-label="More options">
     <a class="mini" data-track="book_next_visit" href="https://www.vagaro.com/smoothskinandlaser/services">Book Next Visit</a>
     <a class="mini" data-track="gift_cards" href="https://smoothskinandlaser.com/gift-cards">Gift Cards</a>
-    <a class="mini" id="share-sms" data-track="text_a_friend" href="sms:?&amp;body=I%20just%20visited%20Smooth%20Skin%20%26%20Laser%20in%20Tualatin%20%E2%80%94%20love%20Jill!%20Book%20or%20check%20out%20her%20services%20here%3A%20https%3A%2F%2Fsmoothskinandlaser.com%2F%3Futm_source%3Dtext_a_friend%26utm_medium%3Dreferral%26utm_campaign%3Dcheckout_qr">Text a Friend</a>
+    <button type="button" class="mini" id="share-toggle" aria-expanded="false" aria-controls="share-panel" data-track="text_a_friend">Text a Friend</button>
   </nav>
+
+  <section class="share-panel" id="share-panel" hidden aria-label="Share $20 referral offer">
+    <div class="share-title">Give $20, Get $20 — Send a Referral</div>
+    <label class="share-label" for="ref-name">Your name (so Jill knows who gets the $20 credit)</label>
+    <input class="ref-input" id="ref-name" type="text" maxlength="40" autocomplete="name" placeholder="Optional — e.g. Sarah M">
+    <div class="share-actions">
+      <a class="act-btn send" id="open-sms-btn" data-track="text_a_friend_send" href="sms:?&amp;body=I%20love%20Smooth%20Skin%20%26%20Laser%20in%20Tualatin.%20If%20you%20book%20your%20first%20visit%20here%2C%20we%20both%20get%20%2420%20off%20our%20next%20service.%20Just%20put%20my%20name%20in%20the%20booking%20note%3A%20https%3A%2F%2Fgo.smoothskinandlaser.com%2Freferral">Open Text</a>
+      <button type="button" class="act-btn copy" id="copy-ref-link" data-track="text_a_friend_copy">Copy Link</button>
+    </div>
+  </section>
 
   <footer class="foot">Smooth Skin &amp; Laser · Jill Brown · Tue–Sat 10–5</footer>
 </main>
 <script>
-  // Text a Friend: iOS wants "sms:&body=", Android wants "sms:?body="
+  // Smart Text a Friend ($20/$20 referral link builder)
   (function () {
     var ua = navigator.userAgent || '';
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var body = encodeURIComponent('I just visited Smooth Skin & Laser in Tualatin — love Jill! Book or check out her services here: https://smoothskinandlaser.com/?utm_source=text_a_friend&utm_medium=referral&utm_campaign=checkout_qr');
-    document.getElementById('share-sms').setAttribute('href', (isIOS ? 'sms:&body=' : 'sms:?body=') + body);
+    var toggleBtn = document.getElementById('share-toggle');
+    var panel = document.getElementById('share-panel');
+    var nameInput = document.getElementById('ref-name');
+    var smsBtn = document.getElementById('open-sms-btn');
+    var copyBtn = document.getElementById('copy-ref-link');
+
+    function cleanName(val) {
+      return (val || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    }
+    function referralUrl(name) {
+      var base = 'https://go.smoothskinandlaser.com/referral';
+      return name ? base + '?by=' + encodeURIComponent(name) : base;
+    }
+    function updateSmsHref() {
+      var name = cleanName(nameInput.value);
+      var url = referralUrl(name);
+      var msg = name
+        ? 'I love Smooth Skin & Laser in Tualatin. If you book your first visit here, we both get $20 off our next service. Book here: ' + url
+        : 'I love Smooth Skin & Laser in Tualatin. If you book your first visit here, we both get $20 off our next service. Just put my name in the booking note: ' + url;
+      smsBtn.setAttribute('href', (isIOS ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(msg));
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      var willShow = panel.hidden;
+      panel.hidden = !willShow;
+      toggleBtn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+      toggleBtn.classList.toggle('active', willShow);
+      updateSmsHref();
+      if (willShow) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        nameInput.focus();
+      }
+    });
+
+    nameInput.addEventListener('input', updateSmsHref);
+    updateSmsHref();
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    copyBtn.addEventListener('click', function () {
+      var url = referralUrl(cleanName(nameInput.value));
+      var done = function () {
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(function () {
+          copyBtn.textContent = 'Copy Link';
+          copyBtn.classList.remove('copied');
+        }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url); done(); });
+      } else {
+        fallbackCopy(url); done();
+      }
+    });
   })();
 
-  // Click tracking: every button tap sends super_exit_click (+ a specific key event) to GA4 G-CVDC2ZNJQ3.
+  // Click tracking: privacy-safe GA4 G-CVDC2ZNJQ3 events (never sends names or SMS text).
   (function () {
-    // Privacy: never send full URLs (sms: links carry message text). Only a host label leaves the page.
     function destHost(href) {
       href = (href || '').trim();
+      if (!href) return 'page';
       if (/^sms:/i.test(href)) return 'sms';
       if (/^tel:/i.test(href)) return 'tel';
       if (/^mailto:/i.test(href)) return 'email';
@@ -106,9 +190,9 @@
       }
     }
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[data-track]');
-      if (!a) return;
-      sendClick(a.getAttribute('data-track'), a.getAttribute('href'));
+      var el = e.target.closest && e.target.closest('[data-track]');
+      if (!el) return;
+      sendClick(el.getAttribute('data-track'), el.getAttribute('href') || '');
     }, true);
   })();
 </script>
