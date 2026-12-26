@@ -52,12 +52,12 @@
     <div class="brand">Smooth Skin &amp; Laser · Tualatin, OR</div>
     <div class="pill">Friend Referral Perk</div>
     <h1 id="ref-heading">Referred by a Friend? Get $20 Off</h1>
-    <p class="sub" id="ref-sub">You get $20 off your next service — and the friend who referred you gets $20 off theirs too.</p>
+    <p class="sub" id="ref-sub">You get $20 off your first visit — and the friend who referred you gets $20 off their next service too. First-time visitors only.</p>
   </header>
 
   <section class="perk-card" aria-label="Referral offer details">
     <div class="perk-amount"><span>$20 Off</span> Each</div>
-    <p class="perk-note" id="ref-note"><strong>Bring your referral card</strong> or share your friend's name in your booking notes or at check-in so Jill applies $20 off for both of you.</p>
+    <p class="perk-note" id="ref-note"><strong>First-time visitors only.</strong> Bring your referral card or share your friend's name in your booking notes or at check-in so Jill applies $20 off for both of you.</p>
     <button type="button" class="copy-btn" id="copy-note-btn" data-track="copy_referral_note" hidden></button>
   </section>
 
@@ -93,8 +93,8 @@
     if (referrer) {
       var noteText = 'Referred by ' + referrer;
       document.getElementById('ref-heading').textContent = referrer + ' sent you $20 off your first visit!';
-      document.getElementById('ref-sub').textContent = 'You get $20 off your first visit — and ' + referrer + ' gets $20 off their next service too.';
-      document.getElementById('ref-note').textContent = 'Tap below to copy your referral note, then paste it into Vagaro booking notes (or mention ' + referrer + ' at check-in).';
+      document.getElementById('ref-sub').textContent = 'You get $20 off your first visit (first-time visitors only) — and ' + referrer + ' gets $20 off their next service too.';
+      document.getElementById('ref-note').textContent = 'First-time visitors only. Tap below to copy your referral note, then paste it into Vagaro booking notes (or mention ' + referrer + ' at check-in).';
       copyBtn.textContent = "Copy 'Referred by " + referrer + "' for Vagaro";
       copyBtn.hidden = false;
 

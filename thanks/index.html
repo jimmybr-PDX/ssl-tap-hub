@@ -77,11 +77,11 @@
   </nav>
 
   <section class="share-panel" id="share-panel" hidden aria-label="Share $20 referral offer">
-    <div class="share-title">Give $20, Get $20 — Send a Referral</div>
-    <label class="share-label" for="ref-name">Your name (so Jill knows who gets the $20 credit)</label>
+    <div class="share-title">Give $20, Get $20 — First-Time Visitors Only</div>
+    <label class="share-label" for="ref-name">Your name (so Jill knows who gets the $20 credit on their friend's first visit)</label>
     <input class="ref-input" id="ref-name" type="text" maxlength="40" autocomplete="name" placeholder="Optional — e.g. Sarah M">
     <div class="share-actions">
-      <a class="act-btn send" id="open-sms-btn" data-track="text_a_friend_send" href="sms:?&amp;body=I%20love%20Smooth%20Skin%20%26%20Laser%20in%20Tualatin.%20If%20you%20book%20your%20first%20visit%20here%2C%20we%20both%20get%20%2420%20off%20our%20next%20service.%20Just%20put%20my%20name%20in%20the%20booking%20note%3A%20https%3A%2F%2Fgo.smoothskinandlaser.com%2Freferral">Open Text</a>
+      <a class="act-btn send" id="open-sms-btn" data-track="text_a_friend_send" href="sms:?&amp;body=I%20love%20Smooth%20Skin%20%26%20Laser%20in%20Tualatin.%20First-time%20visitors%20get%20%2420%20off%20their%20first%20visit%2C%20and%20I%20get%20%2420%20off%20my%20next%20service%20too.%20Just%20put%20my%20name%20in%20the%20booking%20note%3A%20https%3A%2F%2Fgo.smoothskinandlaser.com%2Freferral">Open Text</a>
       <button type="button" class="act-btn copy" id="copy-ref-link" data-track="text_a_friend_copy">Copy Link</button>
     </div>
   </section>
@@ -110,8 +110,8 @@
       var name = cleanName(nameInput.value);
       var url = referralUrl(name);
       var msg = name
-        ? 'I love Smooth Skin & Laser in Tualatin. If you book your first visit here, we both get $20 off our next service. Book here: ' + url
-        : 'I love Smooth Skin & Laser in Tualatin. If you book your first visit here, we both get $20 off our next service. Just put my name in the booking note: ' + url;
+        ? 'I love Smooth Skin & Laser in Tualatin. First-time visitors get $20 off their first visit, and I get $20 off my next service too. Book here: ' + url
+        : 'I love Smooth Skin & Laser in Tualatin. First-time visitors get $20 off their first visit, and I get $20 off my next service too. Just put my name in the booking note: ' + url;
       smsBtn.setAttribute('href', (isIOS ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(msg));
     }
 
