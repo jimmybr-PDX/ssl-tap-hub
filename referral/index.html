@@ -25,6 +25,8 @@
   .copy-btn[hidden]{display:none}
   .copy-btn:active{transform:scale(.99)}
   .copy-btn.copied{background:#1F7A4D;border-color:#2FA86C}
+  .copy-btn.code-btn{background:rgba(255,46,136,.18);border-color:rgba(255,46,136,.75);font-size:15px;letter-spacing:.02em}
+  .copy-btn.code-btn.copied{background:#1F7A4D;border-color:#2FA86C}
   .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;font-weight:800;font-size:17px;min-height:60px;transition:transform .12s;-webkit-tap-highlight-color:transparent}
   .btn:active{transform:scale(.99)}
   .btn:focus-visible,.copy-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -57,7 +59,8 @@
 
   <section class="perk-card" aria-label="Referral offer details">
     <div class="perk-amount"><span>$20 Off</span> Each</div>
-    <p class="perk-note" id="ref-note"><strong>First-time visitors only.</strong> Bring your referral card or share your friend's name in your booking notes or at check-in so Jill applies $20 off for both of you.</p>
+    <p class="perk-note" id="ref-note"><strong>First-time visitors only.</strong> Use code <strong>FRIEND20</strong> when booking (or bring your referral card) and share your friend's name in your booking notes or at check-in so Jill applies $20 off for both of you.</p>
+    <button type="button" class="copy-btn code-btn" id="copy-code-btn" data-track="copy_referral_code">Copy Code: FRIEND20</button>
     <button type="button" class="copy-btn" id="copy-note-btn" data-track="copy_referral_note" hidden></button>
   </section>
 
@@ -88,13 +91,33 @@
     var params = new URLSearchParams(location.search);
     var rawName = params.get('by') || params.get('from') || '';
     var referrer = rawName.replace(/[^a-zA-Z0-9 .'\-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    var copyCodeBtn = document.getElementById('copy-code-btn');
     var copyBtn = document.getElementById('copy-note-btn');
+
+    function copyText(text, done) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    }
+
+    copyCodeBtn.addEventListener('click', function () {
+      copyText('FRIEND20', function () {
+        copyCodeBtn.textContent = 'Copied FRIEND20!';
+        copyCodeBtn.classList.add('copied');
+        setTimeout(function () {
+          copyCodeBtn.textContent = 'Copy Code: FRIEND20';
+          copyCodeBtn.classList.remove('copied');
+        }, 2500);
+      });
+    });
 
     if (referrer) {
       var noteText = 'Referred by ' + referrer;
       document.getElementById('ref-heading').textContent = referrer + ' sent you $20 off your first visit!';
       document.getElementById('ref-sub').textContent = 'You get $20 off your first visit (first-time visitors only) — and ' + referrer + ' gets $20 off their next service too.';
-      document.getElementById('ref-note').textContent = 'First-time visitors only. Tap below to copy your referral note, then paste it into Vagaro booking notes (or mention ' + referrer + ' at check-in).';
+      document.getElementById('ref-note').textContent = 'First-time visitors only. Use code FRIEND20 when booking and paste "Referred by ' + referrer + '" into Vagaro booking notes (or mention ' + referrer + ' at check-in) so Jill credits both of you.';
       copyBtn.textContent = "Copy 'Referred by " + referrer + "' for Vagaro";
       copyBtn.hidden = false;
 
