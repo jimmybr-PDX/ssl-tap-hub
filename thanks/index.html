@@ -62,7 +62,7 @@
   <nav class="row" aria-label="More options">
     <a class="mini" data-track="book_next_visit" href="https://www.vagaro.com/smoothskinandlaser/services">Book Next Visit</a>
     <a class="mini" data-track="gift_cards" href="https://smoothskinandlaser.com/gift-cards">Gift Cards</a>
-    <a class="mini" id="share-sms" data-track="text_a_friend" href="sms:?&amp;body=I%20just%20visited%20Smooth%20Skin%20%26%20Laser%20in%20Tualatin%20%E2%80%94%20love%20Jill!%20Book%20or%20check%20out%20her%20services%20here%3A%20https%3A%2F%2Fsmoothskinandlaser.com">Text a Friend</a>
+    <a class="mini" id="share-sms" data-track="text_a_friend" href="sms:?&amp;body=I%20just%20visited%20Smooth%20Skin%20%26%20Laser%20in%20Tualatin%20%E2%80%94%20love%20Jill!%20Book%20or%20check%20out%20her%20services%20here%3A%20https%3A%2F%2Fsmoothskinandlaser.com%2F%3Futm_source%3Dtext_a_friend%26utm_medium%3Dreferral%26utm_campaign%3Dcheckout_qr">Text a Friend</a>
   </nav>
 
   <footer class="foot">Smooth Skin &amp; Laser · Jill Brown · Tue–Sat 10–5</footer>
@@ -72,7 +72,7 @@
   (function () {
     var ua = navigator.userAgent || '';
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var body = encodeURIComponent('I just visited Smooth Skin & Laser in Tualatin — love Jill! Book or check out her services here: https://smoothskinandlaser.com');
+    var body = encodeURIComponent('I just visited Smooth Skin & Laser in Tualatin — love Jill! Book or check out her services here: https://smoothskinandlaser.com/?utm_source=text_a_friend&utm_medium=referral&utm_campaign=checkout_qr');
     document.getElementById('share-sms').setAttribute('href', (isIOS ? 'sms:&body=' : 'sms:?body=') + body);
   })();
 
